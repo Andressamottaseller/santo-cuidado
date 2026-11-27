@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santo Cuidado Home Care | Cuidado que sua família merece</title>
+<meta name="description" content="Home care no oeste do Paraná: cuidadores, acompanhantes hospitalares 24 horas, enfermagem, fisioterapia, psicologia, nutrição e procedimentos na casa do paciente.">
+<style>
+  :root {
+    --azul-claro: #4FC3EA;
+    --azul-medio: #0A8FC4;
+    --azul-escuro: #0B3F73;
+    --azul-noite: #072B52;
+    --azul-suave: #CDEEF9;
+    --texto: #1B2638;
+    --cinza: #4F5D6E;
+    --branco: #FFFFFF;
+    --whats: #25D366;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--texto); background: var(--branco); line-height: 1.65; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .container { width: min(1140px, 92%); margin: 0 auto; }
+  h1, h2, h3 { line-height: 1.2; }
+  .rotulo { display: inline-block; font-weight: 800; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 14px; color: var(--azul-medio); }
+  .titulo-central { text-align: center; max-width: 760px; margin: 0 auto 60px; }
+  .titulo-central h2 { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--azul-escuro); letter-spacing: -.01em; }
+
+  .btn { display: inline-block; padding: 14px 28px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .98rem; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.18); }
+  .btn-whats { background: var(--whats); color: #073D1C; }
+  .btn-linha { border: 2px solid rgba(255,255,255,.75); color: var(--branco); }
+
+  /* Cabeçalho */
+  header { position: sticky; top: 0; z-index: 20; background: var(--azul-escuro); box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+  .topo { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; gap: 16px; }
+  .marca img { height: 62px; width: auto; }
+  nav { display: flex; gap: 24px; align-items: center; }
+  nav a { text-decoration: none; font-size: .94rem; font-weight: 600; color: var(--branco); opacity: .92; }
+  nav a:hover { opacity: 1; color: var(--azul-claro); }
+
+  /* Hero com foto */
+  .hero { position: relative; color: var(--branco); padding: 96px 0 90px; background: url("images/hero-casal.jpg") center/cover no-repeat; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(7,43,82,.92) 0%, rgba(11,63,115,.78) 45%, rgba(79,195,234,.35) 100%); }
+  .hero .container { position: relative; z-index: 1; max-width: 760px; }
+  .selo { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); padding: 7px 16px; border-radius: 999px; font-size: .86rem; font-weight: 600; margin-bottom: 26px; }
+  .hero h1 { font-size: clamp(2.4rem, 5.2vw, 3.8rem); margin-bottom: 22px; letter-spacing: -.02em; }
+  .hero h1 em { font-style: normal; color: var(--azul-claro); }
+  .hero p { font-size: 1.15rem; max-width: 600px; opacity: .94; margin-bottom: 38px; }
+  .acoes { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-faixa { position: relative; z-index: 1; margin-top: 64px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .hero-faixa div { background: rgba(255,255,255,.12); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.25); border-radius: 18px; padding: 20px 22px; font-weight: 700; font-size: 1rem; }
+  .hero-faixa span { display: block; color: var(--azul-suave); font-size: .76rem; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 4px; font-weight: 700; }
+
+  /* Sobre */
+  .sobre { padding: 110px 0; background: linear-gradient(180deg, var(--azul-suave), #EAF8FD); }
+  .sobre .container { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .sobre h2 { font-size: clamp(2rem, 3.6vw, 2.6rem); color: var(--azul-escuro); margin-bottom: 22px; }
+  .sobre p { color: var(--cinza); margin-bottom: 16px; font-size: 1.05rem; }
+  .sobre-imagem { position: relative; }
+  .sobre-imagem img { width: 100%; height: 340px; object-fit: cover; border-radius: 170px 170px 26px 26px; box-shadow: 0 20px 48px rgba(11,63,115,.2); }
+  .sobre-cartao { position: absolute; left: -30px; bottom: 36px; background: var(--branco); border-radius: 20px; padding: 22px 26px; max-width: 320px; box-shadow: 0 18px 40px rgba(11,63,115,.18); }
+  .sobre-cartao strong { display: block; color: var(--azul-escuro); font-size: 1.05rem; margin-bottom: 4px; }
+  .sobre-cartao span { color: var(--cinza); font-size: .94rem; }
+
+  /* Serviços em círculos */
+  .servicos { padding: 110px 0; background: var(--azul-claro); }
+  .servicos .rotulo { color: var(--azul-escuro); }
+  .servicos .titulo-central h2 { color: var(--azul-noite); }
+  .servicos .titulo-central p { color: var(--azul-noite); opacity: .85; font-size: 1.05rem; }
+  .circulos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; }
+  .circulo { width: 190px; height: 190px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden; border: 6px solid var(--branco); box-shadow: 0 14px 32px rgba(7,43,82,.22); background: var(--azul-suave); }
+  .item h3 { font-size: 1.2rem; color: var(--azul-noite); margin-bottom: 10px; font-weight: 800; }
+  .item { text-align: center; }
+  .icone-servico { width: 68px; height: 68px; margin: 0 auto 20px; border-radius: 50%; background: var(--azul-escuro); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px rgba(255,255,255,.55); }
+  .icone-servico svg { width: 30px; height: 30px; fill: none; stroke: var(--branco); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .circulo img { width: 100%; height: 100%; object-fit: cover; }
+  .legenda { display: block; margin-top: 4px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.28); color: var(--azul-noite); border-radius: 14px; padding: 14px 16px; font-size: .92rem; line-height: 1.5; min-height: 110px; }
+
+  /* Destaque 24h */
+  .destaque-24 { padding: 0; background: var(--azul-escuro); color: var(--branco); }
+  .destaque-24 .container { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .destaque-24 img { width: calc(100% - 64px); height: 430px; margin: 40px auto; object-fit: cover; border-radius: 24px; align-self: center; }
+  .destaque-24 .texto { padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; }
+  .destaque-24 .rotulo { color: var(--azul-claro); }
+  .destaque-24 h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); margin-bottom: 18px; }
+  .destaque-24 p { opacity: .9; margin-bottom: 26px; font-size: 1.05rem; }
+  .destaque-24 ul { list-style: none; display: grid; gap: 12px; margin-bottom: 30px; }
+  .destaque-24 li { position: relative; padding-left: 30px; font-weight: 600; }
+  .destaque-24 li::before { content: ""; position: absolute; left: 0; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--azul-claro); }
+
+  /* Pilares */
+  .pilares { padding: 100px 0; background: var(--branco); }
+  .pilares-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .pilar { position: relative; border-radius: 26px; overflow: hidden; height: 300px; color: var(--branco); box-shadow: 0 18px 40px rgba(7,43,82,.14); }
+  .pilar img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .pilar:hover img { transform: scale(1.05); }
+  .pilar .selo-pilar { position: absolute; left: 20px; right: 20px; bottom: 20px; background: rgba(11,63,115,.9); backdrop-filter: blur(6px); padding: 18px 20px; border-radius: 18px; }
+  .pilar h3 { font-size: 1.2rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+  .pilar p { font-size: .93rem; opacity: .92; }
+
+  /* Indicações */
+  .indicacoes { padding: 140px 0; background: var(--azul-suave); }
+  .indicacoes-lista { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 36px; }
+  .indicacoes-lista li { background: var(--branco); border-radius: 18px; padding: 20px 22px 20px 58px; position: relative; color: var(--texto); box-shadow: 0 8px 22px rgba(7,43,82,.08); }
+  .indicacoes-lista li::before { content: "✓"; position: absolute; left: 20px; top: 18px; width: 26px; height: 26px; border-radius: 50%; background: var(--azul-medio); color: var(--branco); font-size: .85rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+
+  /* Como funciona */
+  .passos-sec { padding: 150px 0; background: var(--branco); }
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+  .passo { text-align: center; padding: 48px 32px; border-radius: 22px; background: #F5FBFE; border: 1px solid #DDEFF6; }
+  .numero { width: 74px; height: 74px; margin: 0 auto 26px; border-radius: 50%; background: var(--azul-medio); color: var(--branco); display: flex; align-items: center; justify-content: center; font-size: 1.7rem; font-weight: 800; border: 4px solid var(--branco); box-shadow: 0 0 0 4px var(--azul-medio), 0 12px 26px rgba(10,143,196,.35); }
+  .passo h3 { color: var(--azul-escuro); margin-bottom: 8px; font-size: 1.15rem; }
+  .passo p { color: var(--cinza); font-size: .98rem; }
+
+  /* Atendimento */
+  .atendimento { padding: 140px 0; background: var(--azul-escuro); color: var(--branco); }
+  .atendimento .container { display: grid; grid-template-columns: 1fr; gap: 80px; align-items: center; text-align: center; }
+  .atendimento .cidades { justify-content: center; }
+  .atendimento .rotulo { color: var(--azul-claro); }
+  .atendimento h2 { font-size: clamp(2rem, 3.6vw, 2.6rem); margin-bottom: 14px; }
+  .atendimento > .container > div > p { opacity: .9; margin-bottom: 28px; }
+  .cidades { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cidade { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .93rem; }
+  .formas { background: var(--branco); color: var(--azul-escuro); border-radius: 26px; padding: 40px 36px; }
+  .formas h3 { font-size: 1.4rem; margin-bottom: 18px; }
+  .formas ul { list-style: none; display: grid; gap: 12px; }
+  .formas li { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.05rem; }
+  .formas li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--azul-medio); }
+
+  /* Contato */
+  .contato { position: relative; color: var(--branco); text-align: center; padding: 150px 0; background: url("images/aperto-de-mao.jpg") center/cover no-repeat; }
+  .contato::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,143,196,.92), rgba(7,43,82,.94)); }
+  .contato .container { position: relative; z-index: 1; }
+  .contato h2 { font-size: clamp(2.2rem, 4.2vw, 3rem); margin-bottom: 16px; letter-spacing: -.01em; }
+  .contato > .container > p { opacity: .94; max-width: 640px; margin: 0 auto 36px; font-size: 1.1rem; }
+  .horarios { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 0 auto 36px; }
+  .horarios div { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 16px; padding: 14px 24px; font-weight: 700; font-size: 1.02rem; min-width: 220px; }
+  .horarios span { display: block; font-size: .74rem; text-transform: uppercase; letter-spacing: .14em; opacity: .85; margin-bottom: 2px; }
+  .dados { margin-top: 38px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .dados a { text-decoration: none; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); padding: 13px 22px; border-radius: 16px; font-weight: 700; font-size: .98rem; }
+  .dados a:hover { background: rgba(255,255,255,.22); }
+  .trabalhe { margin-top: 42px; font-size: .96rem; opacity: .9; }
+  .trabalhe a { color: var(--branco); font-weight: 800; }
+
+  footer { background: var(--azul-noite); color: rgba(255,255,255,.7); text-align: center; padding: 28px 0; font-size: .9rem; }
+  footer a { color: var(--branco); }
+
+  .flutuante { position: fixed; right: 22px; bottom: 22px; z-index: 30; background: var(--whats); color: #073D1C; font-weight: 800; text-decoration: none; padding: 15px 22px; border-radius: 999px; box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+
+  @media (max-width: 900px) {
+    nav a:not(.btn) { display: none; }
+    .sobre .container, .destaque-24 .container, .atendimento .container { grid-template-columns: 1fr; gap: 40px; }
+    .sobre-imagem img { height: 360px; }
+    .sobre-cartao { position: relative; left: 0; bottom: 0; margin-top: -60px; margin-left: 16px; max-width: none; }
+    .destaque-24 .texto { padding: 50px 24px; }
+    .destaque-24 img { width: calc(100% - 48px); height: 320px; margin: 24px auto 0; }
+    .hero-faixa, .pilares-grade, .passos, .indicacoes-lista { grid-template-columns: 1fr; }
+    .pilar { height: 360px; }
+    .hero { padding: 80px 0 80px; }
+    section { padding: 80px 0; }
+  }
+  @media (max-width: 560px) {
+    .marca img { height: 50px; }
+  }
+  @media (max-width: 1000px) {
+    .circulos { gap: 44px 24px; }
+    .circulo { width: 160px; height: 160px; }
+  }
+  @media (max-width: 600px) {
+    .circulos { grid-template-columns: repeat(3, 1fr); gap: 30px 10px; }
+    .circulo { width: 108px; height: 108px; border-width: 3px; margin-bottom: 12px; }
+    .item h3 { font-size: .92rem; margin-bottom: 6px; line-height: 1.25; }
+    .legenda { font-size: .74rem; line-height: 1.4; padding: 10px 8px; min-height: 0; border-radius: 12px; }
+    .servicos { padding: 64px 0; }
+    .servicos .titulo-central { margin-bottom: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container topo">
+    <a href="#inicio" class="marca"><img src="images/logo.png" alt="Santo Cuidado Home Care"></a>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#atendimento">Atendimento</a>
+      <a href="https://wa.me/5545998378512" class="btn btn-whats">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="container">
+      <span class="selo">● Prestação de serviços 24 horas</span>
+      <h1>Cuidado que sua família <em>merece</em>, no conforto de casa</h1>
+      <p>Cuidadores, acompanhantes hospitalares 24 horas e profissionais de saúde levando atendimento de qualidade até o paciente.</p>
+      <div class="acoes">
+        <a href="https://wa.me/5545998378512" class="btn btn-whats">Falar no WhatsApp</a>
+        <a href="#servicos" class="btn btn-linha">Ver serviços</a>
+      </div>
+    </div>
+    <div class="container hero-faixa">
+      <div><span>Disponibilidade</span>24 horas por dia</div>
+      <div><span>Local</span>Na residência do paciente</div>
+    </div>
+  </div>
+
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div>
+        <span class="rotulo">Você sabe o que é</span>
+        <h2>Home Care?</h2>
+        <p>O Home Care é um serviço que leva cuidados de saúde até a casa do paciente. Isso significa que profissionais qualificados, como enfermeiros, fisioterapeutas e outros, vão até a residência da pessoa para prestar assistência médica e cuidados personalizados.</p>
+        <p>A Santo Cuidado Home Care conta com profissionais especializados disponíveis para atender na residência do paciente, com acompanhamento personalizado e contínuo. Nossa equipe multidisciplinar abrange diversas áreas da saúde, de cuidados básicos a tratamentos mais complexos.</p>
+      </div>
+      <div class="sobre-imagem">
+        <img src="images/coracao.jpg" alt="Mãos formando um coração contra o céu azul">
+        <div class="sobre-cartao">
+          <strong>Com o Home Care, o paciente pode:</strong>
+          <span>se recuperar, manter a qualidade de vida e permanecer em um ambiente familiar e confortável.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicos" id="servicos">
+    <div class="container">
+      <div class="titulo-central">
+        <span class="rotulo">Nossos serviços</span>
+        <h2>Uma equipe para cada necessidade</h2>
+        <p>Do cuidado do dia a dia à reabilitação, escolha o atendimento que a sua família precisa.</p>
+      </div>
+      <div class="circulos">
+        <div class="item">
+          <div class="circulo"><img src="images/cuidador-sofa.jpg" alt="Cuidadora auxiliando senhora"></div>
+          <h3>Cuidadores</h3>
+          <p class="legenda">Assistência personalizada para quem precisa de apoio nas atividades diárias, por idade, doença ou condição física.</p>
+        </div>
+        <div class="item">
+          <div class="circulo"><img src="images/enfermagem.jpg" alt="Enfermeira aplicando medicação"></div>
+          <h3>Enfermeiros</h3>
+          <p class="legenda">Profissionais altamente qualificados, com cuidados médicos personalizados na casa do paciente.</p>
+        </div>
+        <div class="item">
+          <div class="circulo"><img src="images/equipamentos.jpg" alt="Equipamentos médico-hospitalares"></div>
+          <h3>Equipamentos médicos</h3>
+          <p class="legenda">Suporte completo de equipamentos respiratórios, hospitalares e mobiliário.</p>
+        </div>
+        <div class="item">
+          <div class="circulo"><img src="images/fisioterapia.jpg" alt="Fisioterapeuta em atendimento"></div>
+          <h3>Fisioterapeutas</h3>
+          <p class="legenda">Reabilitação e bem-estar no conforto do lar.</p>
+        </div>
+        <div class="item">
+          <div class="circulo"><img src="images/fonoaudiologia.jpg" alt="Fonoaudióloga em atendimento"></div>
+          <h3>Fonoaudiólogos</h3>
+          <p class="legenda">Tratamento adaptado às necessidades específicas do paciente e do seu ambiente.</p>
+        </div>
+        <div class="item">
+          <div class="circulo"><img src="images/nutricao.jpg" alt="Nutricionista em consultório"></div>
+          <h3>Nutricionistas</h3>
+          <p class="legenda">Atendimento nutricional no ambiente familiar, sem necessidade de deslocamento.</p>
+        </div>
+        <div class="item">
+          <div class="circulo"><img src="images/psicologia.jpg" alt="Atendimento psicológico"></div>
+          <h3>Psicólogos</h3>
+          <p class="legenda">Terapia adaptada ao contexto familiar e social de cada paciente.</p>
+        </div>
+        <div class="item">
+          <div class="circulo"><img src="images/terapia-ocupacional.jpg" alt="Terapeuta ocupacional com paciente idoso"></div>
+          <h3>Terapeuta ocupacional</h3>
+          <p class="legenda">Atividades e tarefas que ajudam as pessoas a alcançar o maior nível de independência possível.</p>
+        </div>
+        <div class="item">
+          <div class="circulo"><img src="images/pressao.jpg" alt="Medição da pressão arterial"></div>
+          <h3>Procedimentos</h3>
+          <p class="legenda">Curativos de baixa, média e alta complexidade, banho no leito, aplicação de medicamentos e outros.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="destaque-24">
+    <div class="container">
+      <img src="images/acompanhante-hospital.jpg" alt="Acompanhante cuidando de senhora sorridente">
+      <div class="texto">
+        <span class="rotulo">Acompanhamento contínuo</span>
+        <h2>Acompanhante hospitalar 24 horas</h2>
+        <p>Quando a família não pode estar presente o tempo todo, nossa equipe cuida do paciente durante a internação, dia e noite.</p>
+        <ul>
+          <li>Acompanhamento durante a noite e fins de semana</li>
+          <li>Apoio ao paciente e à família</li>
+          <li>Atendimento em hospitais da região</li>
+        </ul>
+        <div><a href="https://wa.me/5545998378512" class="btn btn-whats">Solicitar acompanhante</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pilares">
+    <div class="container">
+      <div class="titulo-central">
+        <span class="rotulo">Nosso jeito de cuidar</span>
+        <h2>Cuidado, humanização e conforto</h2>
+      </div>
+      <div class="pilares-grade">
+        <div class="pilar">
+          <img src="images/coracao.jpg" alt="Mãos formando um coração">
+          <div class="selo-pilar"><h3>Cuidado</h3><p>Atenção a cada detalhe da rotina do paciente.</p></div>
+        </div>
+        <div class="pilar">
+          <img src="images/pressao.jpg" alt="Profissional cuidando de paciente">
+          <div class="selo-pilar"><h3>Humanização</h3><p>Atendimento próximo, respeitoso e personalizado.</p></div>
+        </div>
+        <div class="pilar">
+          <img src="images/hero-casal.jpg" alt="Cuidadora e paciente sorrindo">
+          <div class="selo-pilar"><h3>Conforto</h3><p>Tratamento no ambiente familiar, sem deslocamentos.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="indicacoes">
+    <div class="container">
+      <div class="titulo-central">
+        <span class="rotulo">Indicação</span>
+        <h2>Quando o Home Care é altamente recomendado</h2>
+        <p style="color:var(--cinza);margin-top:14px">Algumas situações em que o atendimento em casa faz muita diferença.</p>
+      </div>
+      <ul class="indicacoes-lista">
+        <li>Paciente clinicamente estável que precisa completar o tratamento sob supervisão médica e de enfermagem</li>
+        <li>Paciente com limitações decorrentes do quadro clínico que demandem treinamento do paciente ou do cuidador</li>
+        <li>Término de terapia injetável</li>
+        <li>Realização de curativos complexos</li>
+        <li>Necessidade de aparelhos para suporte de vida</li>
+        <li>Portadores de doenças crônicas com histórico de reinternações hospitalares frequentes</li>
+        <li>Processos infecciosos prolongados ou recidivantes</li>
+        <li>Pacientes portadores de doenças que ameaçam o curso da vida e não respondem a tratamentos</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="passos-sec" id="como-funciona">
+    <div class="container">
+      <div class="titulo-central">
+        <span class="rotulo">Como funciona</span>
+        <h2>Do primeiro contato ao início do cuidado</h2>
+        <p style="color:var(--cinza);margin-top:14px">Um processo simples, pensado para tirar o peso da sua família.</p>
+      </div>
+      <div class="passos">
+        <div class="passo">
+          <div class="numero">1</div>
+          <h3>Fale com a gente</h3>
+          <p>Envie uma mensagem pelo WhatsApp ou ligue para nossa equipe, a qualquer hora.</p>
+        </div>
+        <div class="passo">
+          <div class="numero">2</div>
+          <h3>Conte a necessidade</h3>
+          <p>Informe o tipo de cuidado, o local e os horários desejados.</p>
+        </div>
+        <div class="passo">
+          <div class="numero">3</div>
+          <h3>Organizamos o atendimento</h3>
+          <p>Encontramos o profissional certo e combinamos o início do cuidado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="atendimento" id="atendimento">
+    <div class="container">
+      <div>
+        <span class="rotulo">Onde atendemos</span>
+        <h2>Oeste do Paraná</h2>
+        <p>Atendimento na residência do paciente nas cidades da região.</p>
+        <div class="cidades">
+          <span class="cidade">Marechal Cândido Rondon</span>
+          <span class="cidade">Quatro Pontes</span>
+          <span class="cidade">Nova Santa Rosa</span>
+          <span class="cidade">Toledo</span>
+          <span class="cidade">Cascavel</span>
+          <span class="cidade">Pato Bragado</span>
+          <span class="cidade">Entre Rios do Oeste</span>
+          <span class="cidade">São Miguel do Iguaçu</span>
+          <span class="cidade">Santa Terezinha de Itaipu</span>
+          <span class="cidade">Foz do Iguaçu</span>
+          <span class="cidade">Mercedes</span>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <div class="container">
+      <h2>Precisa de cuidado agora?</h2>
+      <p>Chame no WhatsApp e explique a sua necessidade. Nossa equipe comercial responde no horário abaixo.</p>
+      <div class="horarios">
+        <div><span>Atendimento comercial</span>Das 07h às 19h</div>
+        <div><span>Prestação de serviços</span>24 horas</div>
+      </div>
+      <a href="https://wa.me/5545998378512" class="btn btn-whats">Chamar no WhatsApp</a>
+      <div class="dados">
+        <a href="tel:+5545998378512">(45) 9 9837-8512</a>
+        <a href="mailto:santocuidadohomecare@gmail.com">santocuidadohomecare@gmail.com</a>
+        <a href="https://www.instagram.com/santocuidadohomecare/" target="_blank" rel="noopener">Instagram @santocuidadohomecare</a>
+      </div>
+      <p class="trabalhe">Quer fazer parte da equipe? Envie seu currículo para <a href="mailto:santocuidadohomecare@gmail.com">santocuidadohomecare@gmail.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Santo Cuidado Home Care. Todos os direitos reservados. · <a href="https://www.instagram.com/santocuidadohomecare/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<a href="https://wa.me/5545998378512" class="flutuante">WhatsApp</a>
+
+</body>
+</html>
