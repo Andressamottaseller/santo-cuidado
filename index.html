@@ -112,6 +112,8 @@
   .indicacoes-lista { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 36px; }
   .indicacoes-lista li { background: var(--branco); border-radius: 18px; padding: 20px 22px 20px 58px; position: relative; color: var(--texto); box-shadow: 0 8px 22px rgba(7,43,82,.08); }
   .indicacoes-lista li::before { content: "✓"; position: absolute; left: 20px; top: 18px; width: 26px; height: 26px; border-radius: 50%; background: var(--azul-medio); color: var(--branco); font-size: .85rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .indicacoes-lista strong { display: block; color: var(--azul-escuro); font-size: 1.05rem; margin-bottom: 6px; }
+  .indicacoes-lista span { display: block; color: var(--cinza); font-size: .98rem; }
 
   /* Como funciona */
   .passos-sec { padding: 150px 0; background: var(--branco); }
@@ -321,19 +323,17 @@
   <section class="indicacoes">
     <div class="container">
       <div class="titulo-central">
-        <span class="rotulo">Indicação</span>
-        <h2>Quando o Home Care é altamente recomendado</h2>
-        <p style="color:var(--cinza);margin-top:14px">Algumas situações em que o atendimento em casa faz muita diferença.</p>
+        <span class="rotulo">Desafios da rotina</span>
+        <h2>Quando cuidar se torna uma responsabilidade difícil de administrar</h2>
+        <p style="color:var(--cinza);margin-top:14px">A Santo Cuidado entra para ajudar: a família acompanha o cuidado sem precisar administrar sozinha cada profissional.</p>
       </div>
       <ul class="indicacoes-lista">
-        <li>Paciente clinicamente estável que precisa completar o tratamento sob supervisão médica e de enfermagem</li>
-        <li>Paciente com limitações decorrentes do quadro clínico que demandem treinamento do paciente ou do cuidador</li>
-        <li>Término de terapia injetável</li>
-        <li>Realização de curativos complexos</li>
-        <li>Necessidade de aparelhos para suporte de vida</li>
-        <li>Portadores de doenças crônicas com histórico de reinternações hospitalares frequentes</li>
-        <li>Processos infecciosos prolongados ou recidivantes</li>
-        <li>Pacientes portadores de doenças que ameaçam o curso da vida e não respondem a tratamentos</li>
+        <li><strong>Escalas que sobrecarregam a família</strong><span>Cansado de montar escalas e administrar cuidadores?</span></li>
+        <li><strong>Quando o cuidador falta</strong><span>E quando o profissional falta ao trabalho? Quem resolve?</span></li>
+        <li><strong>Dificuldade para achar substitutos</strong><span>Você não precisa procurar um novo profissional a cada imprevisto.</span></li>
+        <li><strong>Vários cuidadores para coordenar</strong><span>Gerenciar vários profissionais não precisa ser responsabilidade da sua família.</span></li>
+        <li><strong>Escolher o profissional certo</strong><span>Encontrar alguém para cuidar é importante. Escolher bem é fundamental.</span></li>
+        <li><strong>Organização que pesa na rotina</strong><span>Deixe a organização dos cuidados com quem trabalha com isso todos os dias.</span></li>
       </ul>
     </div>
   </section>
