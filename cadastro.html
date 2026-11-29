@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cadastro de profissionais | Santo Cuidado Home Care</title>
-<meta name="description" content="Cadastre-se como cuidador(a) ou acompanhante hospitalar para atuar com a Santo Cuidado Home Care no oeste do Paraná.">
+<title>Cadastro de cuidadores e acompanhantes | Santo Cuidado Home Care</title>
+<meta name="description" content="Cadastre-se como cuidador(a) ou acompanhante para atuar com a Santo Cuidado Home Care no oeste do Paraná.">
 <meta name="robots" content="noindex">
 <style>
   :root { --azul-claro:#4FC3EA; --azul-medio:#0A8FC4; --azul-escuro:#0B3F73; --azul-noite:#072B52; --texto:#1B2638; --cinza:#4F5D6E; --branco:#FFFFFF; --whats:#25D366; --erro:#B42318; }
@@ -29,15 +29,13 @@
   .campo.inteiro { grid-column: 1 / -1; }
   label, .rotulo-campo { font-weight: 700; font-size: .92rem; color: var(--azul-noite); }
   .obrig::after { content: " *"; color: var(--erro); }
-  input[type=text], input[type=email], input[type=tel], select, textarea { font: inherit; padding: 12px 14px; border: 1.5px solid #C9DCE6; border-radius: 12px; background: var(--branco); color: var(--texto); width: 100%; }
+  input[type=text], input[type=tel], input[type=number], select, textarea { font: inherit; padding: 12px 14px; border: 1.5px solid #C9DCE6; border-radius: 12px; background: var(--branco); color: var(--texto); width: 100%; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--azul-medio); box-shadow: 0 0 0 3px rgba(10,143,196,.18); }
-  textarea { min-height: 110px; resize: vertical; }
   .opcoes { display: flex; flex-wrap: wrap; gap: 10px; }
   .opcoes label { font-weight: 600; font-size: .95rem; color: var(--texto); display: flex; align-items: center; gap: 8px; border: 1.5px solid #C9DCE6; border-radius: 999px; padding: 9px 16px; cursor: pointer; background: var(--branco); }
   .opcoes input { accent-color: var(--azul-medio); width: 18px; height: 18px; margin: 0; }
   .opcoes label:has(input:checked) { border-color: var(--azul-medio); background: #EAF8FD; }
   .ajuda { font-size: .84rem; color: var(--cinza); }
-  input[type=file] { font: inherit; font-size: .92rem; padding: 10px; border: 1.5px dashed #9CC9DC; border-radius: 12px; background: #F6FBFD; width: 100%; }
   .aceite { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; font-size: .95rem; color: var(--texto); }
   .aceite input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--azul-medio); flex-shrink: 0; }
   .acoes { text-align: center; margin-top: 10px; }
@@ -45,9 +43,7 @@
   .botao:disabled { opacity: .6; cursor: wait; }
   .botao-secundario { border: 1.5px solid var(--azul-medio); background: var(--branco); color: var(--azul-escuro); font: inherit; font-weight: 700; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
   .erro { background: #FEF3F2; color: var(--erro); border: 1px solid #FECDCA; border-radius: 14px; padding: 14px 18px; margin: 0 0 22px; font-weight: 600; }
-  .aviso-atencao { background: #FFF7E6; color: #7A4B00; border: 1px solid #F5C36B; border-radius: 14px; padding: 16px 18px; margin: 0 0 26px; font-size: .95rem; line-height: 1.5; }
-  .sem-mei { background: #F3F8FB; border: 1.5px solid #C9DCE6; border-radius: 14px; padding: 18px 20px; margin: 0 0 26px; font-size: .95rem; line-height: 1.55; }
-  .aviso-info { background: #EAF8FD; color: var(--azul-noite); border: 1px solid #9CC9DC; border-radius: 14px; padding: 16px 18px; margin: 26px 0 22px; font-size: .95rem; line-height: 1.5; }
+  .aviso-atencao { background: #EAF8FD; color: var(--azul-noite); border: 1px solid #9CC9DC; border-radius: 14px; padding: 16px 18px; margin: 0 0 26px; font-size: .95rem; line-height: 1.5; }
   .sucesso { text-align: center; padding: 30px 10px; }
   .sucesso h2 { color: var(--azul-escuro); margin: 0 0 10px; }
   .sucesso p { color: var(--cinza); margin: 0 auto; max-width: 520px; }
@@ -72,7 +68,7 @@
   <div class="container">
     <span class="rotulo">Para prestadores de serviço</span>
     <h1>Cadastro de cuidadores e acompanhantes</h1>
-    <p>Preencha o formulário em poucos minutos. Ao enviar, sua ficha chega direto à equipe da Santo Cuidado, que analisa o perfil e entra em contato pelo WhatsApp.</p>
+    <p>Preencha seus dados básicos abaixo para integrar nossa base de parceiros autônomos. Não é necessário enviar fotos ou documentos nesta etapa.</p>
   </div>
 </section>
 
@@ -86,198 +82,132 @@
       </div>
 
       <div class="aviso-atencao">
-        <strong>Atenção:</strong> preencha os dados com cuidado e corretamente, e envie a documentação correta. Se houver divergências nas consultas, como o número de CNPJ informado no cadastro e na documentação, ou imagem que não corresponda ao pedido, o cadastro será desqualificado.
+        <strong>Como funciona:</strong> este primeiro cadastro é rápido. Se o seu perfil combinar com uma oportunidade, entramos em contato pelo WhatsApp e pedimos os documentos nesse momento.
       </div>
 
       <fieldset>
-        <legend><span>1</span>Dados da empresa prestadora</legend>
+        <legend><span>1</span>Seus dados básicos</legend>
         <div class="grade">
           <div class="campo inteiro">
-            <label class="obrig" for="nome">Nome completo do profissional</label>
+            <label class="obrig" for="nome">Nome completo</label>
             <input type="text" id="nome" name="nome" required autocomplete="name">
           </div>
           <div class="campo">
             <label class="obrig" for="idade">Idade</label>
             <input type="number" id="idade" name="idade" required min="18" max="120" inputmode="numeric">
-            <span class="ajuda">Idade mínima de 18 anos, exigida para a abertura do MEI.</span>
+            <span class="ajuda">Idade mínima de 18 anos.</span>
           </div>
           <div class="campo">
-            <label class="obrig" for="cpf">CPF</label>
-            <input type="text" id="cpf" name="cpf" required placeholder="000.000.000-00">
-            <span class="ajuda">Deve ser o CPF do titular do documento com foto que você anexar.</span>
-          </div>
-          <div class="campo">
-            <label class="obrig" for="cnpj">CNPJ (MEI ativo)</label>
-            <input type="text" id="cnpj" name="cnpj" required placeholder="00.000.000/0000-00">
-            <span class="ajuda">É indispensável possuir MEI ativo com CNAE compatível para emissão de nota fiscal/recibo.</span>
-            <span class="ajuda">Use o mesmo número do comprovante de inscrição e de situação cadastral que você anexar.</span>
-          </div>
-          <div class="campo">
-            <label class="obrig" for="whatsapp">Telefone / WhatsApp comercial</label>
+            <label class="obrig" for="whatsapp">Telefone / WhatsApp (com DDD)</label>
             <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(45) 99999-9999" autocomplete="tel">
           </div>
-          <div class="campo inteiro">
-            <span class="rotulo-campo obrig">Cidades onde atua (marque uma ou mais)</span>
-            <div class="opcoes">
-              <label><input type="checkbox" name="cidades" value="Toledo"> Toledo</label>
-              <label><input type="checkbox" name="cidades" value="Marechal Cândido Rondon"> Marechal Cândido Rondon</label>
-              <label><input type="checkbox" name="cidades" value="Quatro Pontes"> Quatro Pontes</label>
-              <label><input type="checkbox" name="cidades" value="Cascavel"> Cascavel</label>
-              <label><input type="checkbox" name="cidades" value="Foz do Iguaçu"> Foz do Iguaçu</label>
-              <label><input type="checkbox" name="cidades" value="São Miguel do Iguaçu"> São Miguel do Iguaçu</label>
-              <label><input type="checkbox" name="cidades" value="Outra cidade"> Outra cidade</label>
-            </div>
+          <div class="campo">
+            <label class="obrig" for="cidade">Cidade onde reside / atua</label>
+            <input type="text" id="cidade" name="cidade" required placeholder="Ex.: Toledo">
+          </div>
+          <div class="campo">
+            <label for="bairros">Bairros de atuação (opcional)</label>
+            <input type="text" id="bairros" name="bairros" placeholder="Ex.: Centro, Jardim América">
           </div>
           <div class="campo inteiro">
-            <label class="obrig" for="bairros">Bairros onde atua / tem facilidade de deslocamento</label>
-            <input type="text" id="bairros" name="bairros" required placeholder="Escreva livremente. Ex.: Centro, Jardim América, Vila Gaúcha">
-            <div class="opcoes" style="margin-top:6px">
-              <label><input type="checkbox" id="cidadeToda" name="cidadeToda" value="sim"> Atuo em toda a(s) cidade(s) marcada(s)</label>
-            </div>
-          </div>
-          <div class="campo inteiro">
-            <span class="rotulo-campo">Possui meio de transporte próprio?</span>
-            <div class="opcoes">
-              <label><input type="radio" name="transporte" value="Não"> Não</label>
-              <label><input type="radio" name="transporte" value="Moto"> Moto</label>
-              <label><input type="radio" name="transporte" value="Carro"> Carro</label>
-              <label><input type="radio" name="transporte" value="Bicicleta"> Bicicleta</label>
-            </div>
-          </div>
-          <div class="campo inteiro">
-            <span class="rotulo-campo obrig">Disponível para se deslocar e atender em outras cidades próximas?</span>
+            <span class="rotulo-campo obrig">Tem disponibilidade para atender em cidades próximas?</span>
             <div class="opcoes">
               <label><input type="radio" name="outrasCidades" value="Sim" required> Sim</label>
               <label><input type="radio" name="outrasCidades" value="Não" required> Não</label>
             </div>
           </div>
           <div class="campo inteiro">
-            <label for="outrasCidadesQuais">Quais cidades? (opcional)</label>
-            <input type="text" id="outrasCidadesQuais" name="outrasCidadesQuais" placeholder="Ex.: Cascavel, Quatro Pontes">
-          </div>
-          <div class="campo inteiro">
-            <label class="obrig" for="pagamento">Dados para pagamento</label>
-            <textarea id="pagamento" name="pagamento" required placeholder="Chave PIX, ou banco, agência e conta" style="min-height:80px"></textarea>
+            <span class="rotulo-campo obrig">Qual público você atende? (pode marcar mais de uma opção)</span>
+            <div class="opcoes">
+              <label><input type="checkbox" name="publico" value="Idosos independentes (companhia / auxílio diário)"> Idosos independentes (companhia / auxílio diário)</label>
+              <label><input type="checkbox" name="publico" value="Idosos que precisam de cuidados constantes"> Idosos que precisam de cuidados constantes</label>
+              <label><input type="checkbox" name="publico" value="Crianças"> Crianças</label>
+            </div>
           </div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend><span>2</span>Qualificação e experiência</legend>
+        <legend><span>2</span>Experiência e formação</legend>
         <div class="grade">
           <div class="campo inteiro">
-            <span class="rotulo-campo obrig">Formação / capacitação na área (marque todas que tiver)</span>
+            <span class="rotulo-campo obrig">Tempo de experiência na área</span>
+            <div class="opcoes">
+              <label><input type="radio" name="experiencia" value="Menos de 1 ano" required> Menos de 1 ano</label>
+              <label><input type="radio" name="experiencia" value="De 1 a 3 anos" required> De 1 a 3 anos</label>
+              <label><input type="radio" name="experiencia" value="De 3 a 5 anos" required> De 3 a 5 anos</label>
+              <label><input type="radio" name="experiencia" value="Mais de 5 anos" required> Mais de 5 anos</label>
+            </div>
+          </div>
+          <div class="campo inteiro">
+            <span class="rotulo-campo obrig">Cursos e formações que você possui (pode marcar mais de uma opção)</span>
             <div class="opcoes">
               <label><input type="checkbox" name="formacoes" value="Curso de Cuidador de Idosos"> Curso de Cuidador de Idosos</label>
-              <label><input type="checkbox" name="formacoes" value="Auxiliar de Enfermagem"> Auxiliar de Enfermagem</label>
-              <label><input type="checkbox" name="formacoes" value="Técnico de Enfermagem"> Técnico de Enfermagem</label>
+              <label><input type="checkbox" name="formacoes" value="Curso de Cuidador Infantil / Babá"> Curso de Cuidador Infantil / Babá</label>
+              <label><input type="checkbox" name="formacoes" value="Auxiliar ou técnico de enfermagem"> Auxiliar ou técnico de enfermagem</label>
+              <label><input type="checkbox" name="formacoes" value="Primeiros Socorros"> Primeiros Socorros</label>
               <label><input type="checkbox" name="formacoes" value="Bombeiro civil"> Bombeiro civil</label>
               <label><input type="checkbox" name="formacoes" value="Socorrista"> Socorrista</label>
-              <label><input type="checkbox" name="formacoes" value="Experiência prática comprovada"> Experiência prática comprovada</label>
+              <label><input type="checkbox" name="formacoes" value="Não possuo certificado, apenas experiência prática"> Não possuo certificado, apenas experiência prática</label>
             </div>
           </div>
           <div class="campo inteiro">
-            <label class="obrig" for="experiencia">Tempo de atuação como cuidador(a)</label>
-            <select id="experiencia" name="experiencia" required>
-              <option value="">Selecione</option>
-              <option>Menos de 1 ano</option>
-              <option>1 a 3 anos</option>
-              <option>Mais de 3 anos</option>
-            </select>
-          </div>
-          <div class="campo inteiro">
-            <label class="obrig" for="resumo">Resumo da experiência e perfis de pacientes já atendidos</label>
-            <textarea id="resumo" name="resumo" required placeholder="Ex.: já cuidou de acamados, pessoas com Alzheimer, Parkinson, pós-operatório..."></textarea>
-          </div>
-          <div class="campo inteiro">
-            <label for="referencias">Referências profissionais anteriores (nome e telefone de famílias ou instituições)</label>
-            <textarea id="referencias" name="referencias" placeholder="Opcional, mas ajuda muito na triagem"></textarea>
+            <label for="outrasFormacoes">Outras formações (opcional)</label>
+            <input type="text" id="outrasFormacoes" name="outrasFormacoes" placeholder="Ex.: curso de cuidados paliativos">
           </div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend><span>3</span>Disponibilidade e modalidade de atendimento</legend>
+        <legend><span>3</span>Disponibilidade e locomoção</legend>
         <div class="grade">
           <div class="campo inteiro">
-            <span class="rotulo-campo obrig">Disponibilidade de horários / plantões de interesse</span>
+            <span class="rotulo-campo obrig">Disponibilidade de horários / plantões de interesse (pode marcar mais de uma opção)</span>
             <div class="opcoes">
-              <label><input type="checkbox" name="plantoes" value="Plantão Diurno 12h"> Plantão Diurno 12h</label>
-              <label><input type="checkbox" name="plantoes" value="Plantão Noturno 12h"> Plantão Noturno 12h</label>
+              <label><input type="checkbox" name="plantoes" value="Plantão Diurno (12h)"> Plantão Diurno (12h)</label>
+              <label><input type="checkbox" name="plantoes" value="Plantão Noturno (12h)"> Plantão Noturno (12h)</label>
               <label><input type="checkbox" name="plantoes" value="Plantão 24h"> Plantão 24h</label>
+              <label><input type="checkbox" name="plantoes" value="Acompanhamento hospitalar / pontual"> Acompanhamento hospitalar / pontual</label>
               <label><input type="checkbox" name="plantoes" value="Folguista"> Folguista</label>
-              <label><input type="checkbox" name="plantoes" value="Finais de semana"> Finais de semana</label>
+              <label><input type="checkbox" name="plantoes" value="Finais de semana e feriados"> Finais de semana e feriados</label>
             </div>
-            <span class="ajuda" style="margin-top:8px">Os plantões disponíveis e os valores serão apresentados antes do início de qualquer prestação de serviços.</span>          </div>
-          <div class="campo inteiro">
-            <span class="rotulo-campo">Dias da semana em que costuma ter agenda livre</span>
-            <div class="opcoes">
-              <label><input type="checkbox" name="diasLivres" value="Segunda a sexta"> Segunda a sexta</label>
-              <label><input type="checkbox" name="diasLivres" value="Sábados"> Sábados</label>
-              <label><input type="checkbox" name="diasLivres" value="Domingos"> Domingos</label>
-              <label><input type="checkbox" name="diasLivres" value="Feriados"> Feriados</label>
-            </div>
+            <span class="ajuda" style="margin-top:8px">Os plantões disponíveis e os valores serão apresentados antes do início de qualquer prestação de serviços.</span>
           </div>
           <div class="campo inteiro">
-            <span class="rotulo-campo">Disponibilidade para cobertura de emergências ou substituições rápidas</span>
+            <span class="rotulo-campo obrig">Meio de locomoção</span>
             <div class="opcoes">
-              <label><input type="radio" name="emergencias" value="Sim"> Sim</label>
-              <label><input type="radio" name="emergencias" value="Não"> Não</label>
+              <label><input type="radio" name="transporte" value="Transporte público / aplicativo" required> Transporte público / aplicativo</label>
+              <label><input type="radio" name="transporte" value="Veículo próprio (carro ou moto)" required> Veículo próprio (carro ou moto)</label>
             </div>
           </div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend><span>4</span>Documentos e foto</legend>
-        <p class="ajuda" style="margin:-6px 0 18px">Anexe somente a documentação pedida, correspondente aos dados informados acima.</p>
+        <legend><span>4</span>MEI (Microempreendedor Individual)</legend>
         <div class="grade">
-          <div class="campo">
-            <label class="obrig" for="documento">Foto do documento com foto (RG ou CNH)</label>
-            <input type="file" id="documento" name="documento" accept=".pdf,.jpg,.jpeg,.png" required>
-            <span class="ajuda">PDF, JPG ou PNG, até 5 MB.</span>
-          </div>
-          <div class="campo">
-            <label class="obrig" for="comprovante">Comprovante de residência</label>
-            <input type="file" id="comprovante" name="comprovante" accept=".pdf,.jpg,.jpeg,.png" required>
-            <span class="ajuda">PDF, JPG ou PNG, até 5 MB.</span>
-          </div>
-          <div class="campo">
-            <label class="obrig" for="comprovanteCnpj">Comprovante de Inscrição e de Situação Cadastral (CNPJ)</label>
-            <input type="file" id="comprovanteCnpj" name="comprovanteCnpj" accept=".pdf,.jpg,.jpeg,.png" required>
-            <span class="ajuda">PDF, JPG ou PNG, até 5 MB.</span>
-          </div>
-          <div class="campo">
-            <label for="certificado">Certificado do curso de cuidador (se tiver)</label>
-            <input type="file" id="certificado" name="certificado" accept=".pdf,.jpg,.jpeg,.png">
-            <span class="ajuda">PDF, JPG ou PNG, até 5 MB.</span>
-          </div>
           <div class="campo inteiro">
-            <label for="foto">Foto do profissional (opcional)</label>
-            <input type="file" id="foto" name="foto" accept=".jpg,.jpeg,.png">
-            <span class="ajuda">JPG ou PNG, até 5 MB.</span>
+            <span class="rotulo-campo obrig">Já possui registro como MEI ativo?</span>
+            <div class="opcoes">
+              <label><input type="radio" name="mei" value="Sim" required> Sim</label>
+              <label><input type="radio" name="mei" value="Não" required> Não</label>
+            </div>
+          </div>
+          <div class="campo inteiro" id="blocoAbreMei" hidden>
+            <span class="rotulo-campo obrig">Se não tiver MEI, tem disponibilidade para abrir antes de iniciar os atendimentos?</span>
+            <div class="opcoes">
+              <label><input type="radio" name="abreMei" value="Sim, abro caso haja oportunidade de atendimento"> Sim, abro caso haja oportunidade de atendimento</label>
+              <label><input type="radio" name="abreMei" value="Não tenho interesse em abrir MEI"> Não tenho interesse em abrir MEI</label>
+            </div>
           </div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend><span>5</span>Declarações</legend>
+        <legend><span>5</span>Aviso de privacidade</legend>
         <label class="aceite">
-          <input type="checkbox" name="declaracao" value="sim" required>
-          <span>Declaro que atuo como prestador(a) de serviços autônomo(a) (MEI), possuo autonomia técnica e liberdade de agenda para aceitar ou recusar propostas de atendimento, e estou ciente de que este credenciamento não configura vínculo empregatício.</span>
-        </label>
-        <label class="aceite" style="margin-top:14px">
           <input type="checkbox" name="aceite" value="sim" required>
-          <span>Li o aviso de privacidade abaixo e autorizo a Santo Cuidado a usar estes dados e documentos para analisar meu cadastro e entrar em contato comigo.</span>
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend><span>6</span>Cadastro sem MEI (somente para quem ainda não possui MEI)</legend>
-        <p class="ajuda" style="margin:0 0 12px">Se você ainda não possui MEI, pode concluir o cadastro marcando a opção abaixo. Nesse caso, o CNPJ e o comprovante de CNPJ não são obrigatórios. A abertura do MEI será necessária antes do início da prestação de serviços e para a formalização do contrato. Damos preferência a cadastros com MEI já formalizado, e ter um MEI aberto apenas para o cadastro não garante a prestação de serviços. Também é possível enviar os dados pelo WhatsApp (45) 99837-8512, sem preencher este formulário.</p>
-        <label class="aceite">
-          <input type="checkbox" name="semMei" id="semMei" value="sim">
-          <span>Não possuo MEI no momento e desejo concluir este cadastro. Estou ciente das condições acima.</span>
+          <span>Li o aviso de privacidade abaixo e concordo que a Santo Cuidado use estes dados para avaliar meu perfil e entrar em contato comigo.</span>
         </label>
       </fieldset>
 
@@ -286,22 +216,22 @@
       </div>
       <div class="acoes" style="margin-top:14px">
         <button type="button" class="botao-secundario" id="copiar">Copiar dados para enviar pelo WhatsApp</button>
-        <p class="ajuda" style="margin:10px 0 0">Se o formulário não enviar, use este botão e mande o texto e as fotos dos documentos pelo WhatsApp (45) 99837-8512.</p>
+        <p class="ajuda" style="margin:10px 0 0">Se o formulário não enviar, use este botão e mande o texto pelo WhatsApp (45) 99837-8512.</p>
         <p class="ajuda" id="copiado" style="margin:10px 0 0; color:var(--azul-escuro); font-weight:600" hidden></p>
       </div>
     </form>
 
     <div id="sucesso" class="sucesso" hidden>
-      <h2>Cadastro recebido!</h2>
-      <p>Obrigado por se cadastrar. Nossa equipe analisa o seu perfil e entra em contato pelo WhatsApp.</p>
+      <h2>Recebemos seu cadastro!</h2>
+      <p>Se o seu perfil combinar com uma oportunidade, entramos em contato pelo WhatsApp e pedimos os documentos nessa etapa.</p>
     </div>
   </div>
 
   <div class="privacidade">
     <h2>Aviso de privacidade</h2>
-    <p>A Santo Cuidado Home Care recebe os dados deste formulário para avaliar o seu cadastro como prestador de serviços e, havendo interesse, entrar em contato com você.</p>
-    <p>Coletamos nome, CPF, CNPJ, WhatsApp, cidade e bairros de atuação, formação, experiência, referências profissionais (nome e telefone de quem indicou), dados para pagamento, idade e os documentos enviados. As referências serão usadas apenas para a triagem do cadastro. Os documentos são usados somente para a análise do cadastro. As informações ficam em planilha e pasta de acesso restrito da empresa.</p>
-    <p>Você pode pedir a correção ou a exclusão dos seus dados a qualquer momento pelo WhatsApp (45) 99837-8512.</p>
+    <p>A Santo Cuidado Home Care usa os dados deste formulário apenas para avaliar o seu perfil e entrar em contato com você.</p>
+    <p>Nesta etapa coletamos nome, idade, WhatsApp, cidade e bairros de atuação, público atendido, experiência, formação, disponibilidade, locomoção e situação do MEI. Não pedimos documentos nesta etapa. Se você for selecionado, a documentação será pedida em uma etapa separada.</p>
+    <p>Para pedir a correção ou a exclusão dos seus dados, fale pelo WhatsApp (45) 99837-8512.</p>
   </div>
 </main>
 
@@ -310,24 +240,12 @@
 </footer>
 
 <script>
-  // Endereço do Apps Script (preencher depois de implantar a planilha)
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwOzEB1g8qF_PxT5iri6INtTaZdPVjsFy0fxfleE0mmnW3jmcph6X2op6cYb3CUKjaJ2Q/exec';
-  const LIMITE_BYTES = 5 * 1024 * 1024;
-  const GRUPOS_ARQUIVO = ['documento', 'comprovante', 'comprovanteCnpj', 'certificado', 'foto'];
 
   const form = document.getElementById('formulario');
   const erroBox = document.getElementById('erro');
   const botao = document.getElementById('enviar');
-  const semMei = document.getElementById('semMei');
-
-  // Quem não possui MEI: CNPJ, comprovante de CNPJ e declaração de MEI deixam de ser obrigatórios
-  function atualizarExigenciaMei() {
-    form.cnpj.required = !semMei.checked;
-    form.comprovanteCnpj.required = !semMei.checked;
-    form.declaracao.required = !semMei.checked;
-  }
-  semMei.addEventListener('change', atualizarExigenciaMei);
-  atualizarExigenciaMei();
+  const blocoAbreMei = document.getElementById('blocoAbreMei');
 
   function mostrarErro(msg) {
     erroBox.textContent = msg;
@@ -335,77 +253,58 @@
     erroBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  function lerBase64(arquivo) {
-    return new Promise((resolve, reject) => {
-      const leitor = new FileReader();
-      leitor.onload = () => resolve(String(leitor.result).split(',')[1]);
-      leitor.onerror = () => reject(new Error('Não consegui ler o arquivo ' + arquivo.name));
-      leitor.readAsDataURL(arquivo);
-    });
-  }
+  const valor = nome => (form.elements[nome].value || '').trim();
+  const marcados = nome => [...form.querySelectorAll('input[name=' + nome + ']:checked')].map(c => c.value).join(', ');
+  const unico = nome => form.querySelector('input[name=' + nome + ']:checked')?.value || '';
 
+  // Só quem não tem MEI responde se pode abrir
+  function atualizarMei() {
+    const naoTem = unico('mei') === 'Não';
+    blocoAbreMei.hidden = !naoTem;
+    form.querySelectorAll('input[name=abreMei]').forEach(r => { r.required = naoTem; });
+  }
+  form.querySelectorAll('input[name=mei]').forEach(r => r.addEventListener('change', atualizarMei));
+  atualizarMei();
+
+  function montarDados() {
+    return {
+      tipo: 'triagem',
+      nome: valor('nome'),
+      idade: valor('idade'),
+      whatsapp: valor('whatsapp'),
+      cidade: valor('cidade'),
+      bairros: valor('bairros'),
+      outrasCidades: unico('outrasCidades'),
+      publico: marcados('publico'),
+      experiencia: unico('experiencia'),
+      formacao: [marcados('formacoes'), valor('outrasFormacoes')].filter(Boolean).join(' | '),
+      plantoes: marcados('plantoes'),
+      transporte: unico('transporte'),
+      mei: unico('mei'),
+      abreMei: unico('abreMei'),
+      aceite: form.aceite.checked ? 'sim' : ''
+    };
+  }
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     erroBox.hidden = true;
 
     if (form.site.value) return; // campo armadilha preenchido: ignora o envio
-    if (!ENDPOINT.startsWith('https://')) {
-      return mostrarErro('Cadastro temporariamente indisponível. Fale com a gente pelo WhatsApp.');
-    }
     if (!form.checkValidity()) { form.reportValidity(); return; }
-
-    for (const campo of GRUPOS_ARQUIVO) {
-      const f = form.elements[campo].files[0];
-      if (f && f.size > LIMITE_BYTES) {
-        return mostrarErro('O arquivo "' + f.name + '" passa de 5 MB. Envie uma versão menor.');
-      }
-    }
-
-    const valor = nome => (form.elements[nome].value || '').trim();
-    const marcados = nome => [...form.querySelectorAll('input[name=' + nome + ']:checked')].map(c => c.value).join(', ');
-    const unico = nome => form.querySelector('input[name=' + nome + ']:checked')?.value || '';
-    if (!marcados('cidades')) return mostrarErro('Escolha pelo menos uma cidade de atuação.');
-    if (!marcados('formacoes')) return mostrarErro('Escolha pelo menos uma formação ou capacitação.');
+    if (!marcados('publico')) return mostrarErro('Escolha pelo menos um público que você atende.');
+    if (!marcados('formacoes')) return mostrarErro('Escolha pelo menos uma formação, ou marque a opção de experiência prática.');
     if (!marcados('plantoes')) return mostrarErro('Escolha pelo menos um tipo de plantão de interesse.');
-
-    const dados = {
-      nome: valor('nome'),
-      cpf: valor('cpf'),
-      cnpj: form.semMei.checked ? 'Não possui MEI' : valor('cnpj'),
-      whatsapp: valor('whatsapp'),
-      cidade: marcados('cidades'),
-      bairros: [valor('bairros'), form.cidadeToda.checked ? 'Toda a cidade' : ''].filter(Boolean).join(' | '),
-      transporte: unico('transporte'),
-      outrasCidades: [unico('outrasCidades'), valor('outrasCidadesQuais')].filter(Boolean).join(' - '),
-      pagamento: valor('pagamento'),
-      formacao: marcados('formacoes'),
-      experiencia: valor('experiencia'),
-      resumo: valor('resumo'),
-      referencias: valor('referencias'),
-      plantoes: marcados('plantoes'),
-      diasLivres: marcados('diasLivres'),
-      emergencias: unico('emergencias'),
-      idade: valor('idade'),
-      semMei: form.semMei.checked ? 'sim' : '',
-      declaracao: form.declaracao.checked ? 'sim' : '',
-      aceite: form.aceite.checked ? 'sim' : '',
-      arquivos: {}
-    };
 
     botao.disabled = true;
     botao.textContent = 'Enviando...';
     try {
-      for (const campo of GRUPOS_ARQUIVO) {
-        const f = form.elements[campo].files[0];
-        if (f) dados.arquivos[campo] = { nome: f.name, tipo: f.type, base64: await lerBase64(f) };
-      }
       // "no-cors": o envio chega ao Google mesmo sem o navegador ler a resposta
       await fetch(ENDPOINT, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(dados)
+        body: JSON.stringify(montarDados())
       });
       form.hidden = true;
       document.getElementById('sucesso').hidden = false;
@@ -416,36 +315,24 @@
       botao.textContent = 'Enviar cadastro';
     }
   });
-  const cidadeToda = document.getElementById('cidadeToda');
-  const bairrosInput = document.getElementById('bairros');
-  cidadeToda.addEventListener('change', () => { bairrosInput.required = !cidadeToda.checked; });
 
   document.getElementById('copiar').addEventListener('click', async () => {
-    const v = nome => (form.elements[nome]?.value || '').trim();
-    const marcados = nome => [...form.querySelectorAll('input[name=' + nome + ']:checked')].map(c => c.value).join(', ');
-    const unico = nome => form.querySelector('input[name=' + nome + ']:checked')?.value || '';
+    const d = montarDados();
     const linhas = [
-      'CADASTRO DE PROFISSIONAL - SANTO CUIDADO HOME CARE',
+      'CADASTRO DE PROFISSIONAL (TRIAGEM) - SANTO CUIDADO HOME CARE',
       '',
-      'Nome: ' + v('nome'),
-      'Idade: ' + v('idade'),
-      'CPF: ' + v('cpf'),
-      'CNPJ (MEI): ' + (form.semMei.checked ? 'não possui MEI' : (v('cnpj') || 'não informado')),
-      'WhatsApp: ' + v('whatsapp'),
-      'Cidade(s) de atuação: ' + (marcados('cidades') || 'não informada'),
-      'Bairros de atuação: ' + ([v('bairros'), form.cidadeToda.checked ? 'Toda a cidade' : ''].filter(Boolean).join(' | ') || 'não informado'),
-      'Atende outras cidades próximas: ' + ([unico('outrasCidades'), v('outrasCidadesQuais')].filter(Boolean).join(' - ') || 'não informado'),
-      'Transporte próprio: ' + (unico('transporte') || 'não informado'),
-      'Dados para pagamento: ' + v('pagamento'),
-      'Formação / capacitação: ' + (marcados('formacoes') || 'não informada'),
-      'Tempo como cuidador: ' + v('experiencia'),
-      'Resumo da experiência: ' + v('resumo'),
-      'Referências: ' + (v('referencias') || 'não informadas'),
-      'Plantões de interesse: ' + (marcados('plantoes') || 'não informado'),
-      'Dias com agenda livre: ' + (marcados('diasLivres') || 'não informado'),
-      'Cobertura de emergências: ' + (unico('emergencias') || 'não informado'),
-      '',
-      'Documentos: enviar as fotos separadamente, pelo WhatsApp.'
+      'Nome: ' + d.nome,
+      'Idade: ' + d.idade,
+      'WhatsApp: ' + d.whatsapp,
+      'Cidade: ' + d.cidade,
+      'Bairros: ' + (d.bairros || 'não informado'),
+      'Atende cidades próximas: ' + (d.outrasCidades || 'não informado'),
+      'Público atendido: ' + (d.publico || 'não informado'),
+      'Tempo como cuidador: ' + (d.experiencia || 'não informado'),
+      'Formação: ' + (d.formacao || 'não informada'),
+      'Plantões de interesse: ' + (d.plantoes || 'não informado'),
+      'Locomoção: ' + (d.transporte || 'não informado'),
+      'MEI: ' + (d.mei || 'não informado') + (d.abreMei ? ' | Abre MEI se houver oportunidade: ' + d.abreMei : '')
     ];
     const texto = linhas.join('\n');
     const aviso = document.getElementById('copiado');
@@ -462,7 +349,7 @@
       area.remove();
     }
     aviso.textContent = ok
-      ? 'Dados copiados. Cole no WhatsApp (45) 99837-8512 e anexe as fotos dos documentos.'
+      ? 'Dados copiados. Cole no WhatsApp (45) 99837-8512.'
       : 'Não consegui copiar automaticamente. Selecione os dados manualmente.';
     aviso.hidden = false;
   });
