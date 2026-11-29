@@ -115,6 +115,15 @@
   .indicacoes-lista strong { display: block; color: var(--azul-escuro); font-size: 1.05rem; margin-bottom: 6px; }
   .indicacoes-lista span { display: block; color: var(--cinza); font-size: .98rem; }
 
+  /* Gestão de escalas */
+  .gestao { padding: 120px 0; background: var(--azul-escuro); color: var(--branco); text-align: center; }
+  .gestao .rotulo { color: var(--azul-claro); }
+  .gestao h2 { font-size: clamp(2rem, 3.6vw, 2.6rem); margin-bottom: 16px; }
+  .gestao > .container > p { max-width: 720px; margin: 0 auto 44px; opacity: .92; font-size: 1.05rem; }
+  .gestao-lista { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 980px; margin: 0 auto; text-align: left; }
+  .gestao-lista li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 18px; padding: 24px 22px; font-weight: 600; }
+  .gestao-lista li::before { content: "✓"; display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--azul-claro); color: var(--azul-noite); font-weight: 800; text-align: center; line-height: 28px; margin-bottom: 12px; }
+
   /* Como funciona */
   .passos-sec { padding: 150px 0; background: var(--branco); }
   .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
@@ -165,7 +174,7 @@
     .sobre-cartao { position: relative; left: 0; bottom: 0; margin-top: -60px; margin-left: 16px; max-width: none; }
     .destaque-24 .texto { padding: 50px 24px; }
     .destaque-24 img { width: calc(100% - 48px); height: 320px; margin: 24px auto 0; }
-    .hero-faixa, .pilares-grade, .passos, .indicacoes-lista { grid-template-columns: 1fr; }
+    .hero-faixa, .pilares-grade, .passos, .indicacoes-lista, .gestao-lista { grid-template-columns: 1fr; }
     .pilar { height: 360px; }
     .hero { padding: 80px 0 80px; }
     section { padding: 80px 0; }
@@ -338,6 +347,19 @@
     </div>
   </section>
 
+  <section class="gestao">
+    <div class="container">
+      <span class="rotulo">Gestão completa</span>
+      <h2>Gestão completa de escalas</h2>
+      <p>Cuidamos da seleção, da organização dos horários e da substituição em caso de imprevistos, para que o acompanhamento continue sem dor de cabeça para a família.</p>
+      <ul class="gestao-lista">
+        <li>Substituição em faltas ou folgas do profissional</li>
+        <li>Seleção com entrevista e documentação checada</li>
+        <li>A empresa faz a ponte: a família não precisa negociar plantões, feriados ou valores diretamente com o cuidador</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="passos-sec" id="como-funciona">
     <div class="container">
       <div class="titulo-central">
@@ -403,7 +425,7 @@
         <a href="mailto:santocuidadohomecare@gmail.com">santocuidadohomecare@gmail.com</a>
         <a href="https://www.instagram.com/santocuidadohomecare/" target="_blank" rel="noopener">Instagram @santocuidadohomecare</a>
       </div>
-      <p class="trabalhe">É cuidador(a) autônomo(a) e quer se cadastrar em nossa base de parceiros? Envie sua apresentação para <a href="mailto:santocuidadohomecare@gmail.com">santocuidadohomecare@gmail.com</a>.</p>
+      <p class="trabalhe">Credenciamento para cuidadores: envie sua apresentação para <a href="mailto:santocuidadohomecare@gmail.com">santocuidadohomecare@gmail.com</a>.</p>
     </div>
   </section>
 </main>
