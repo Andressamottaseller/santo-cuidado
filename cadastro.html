@@ -105,9 +105,16 @@
             <label class="obrig" for="cidade">Cidade onde reside / atua</label>
             <input type="text" id="cidade" name="cidade" required placeholder="Ex.: Toledo">
           </div>
-          <div class="campo">
-            <label for="bairros">Bairros de atuação (opcional)</label>
-            <input type="text" id="bairros" name="bairros" placeholder="Ex.: Centro, Jardim América">
+          <div class="campo inteiro">
+            <span class="rotulo-campo obrig">Onde você quer atender?</span>
+            <div class="opcoes">
+              <label><input type="radio" name="abrangencia" value="Toda a cidade" required> Toda a cidade</label>
+              <label><input type="radio" name="abrangencia" value="Somente o meu bairro" required> Somente o meu bairro</label>
+            </div>
+          </div>
+          <div class="campo" id="blocoBairro" hidden>
+            <label class="obrig" for="bairros">Qual é o seu bairro?</label>
+            <input type="text" id="bairros" name="bairros" placeholder="Ex.: Centro">
           </div>
           <div class="campo inteiro">
             <span class="rotulo-campo obrig">Tem disponibilidade para atender em cidades próximas?</span>
@@ -150,8 +157,8 @@
             </div>
           </div>
           <div class="campo inteiro">
-            <label for="outrasFormacoes">Outras formações (opcional)</label>
-            <input type="text" id="outrasFormacoes" name="outrasFormacoes" placeholder="Ex.: curso de cuidados paliativos">
+            <label class="obrig" for="outrasFormacoes">Outras formações (se não tiver, escreva "nenhuma")</label>
+            <input type="text" id="outrasFormacoes" name="outrasFormacoes" required placeholder="Ex.: curso de cuidados paliativos">
           </div>
         </div>
       </fieldset>
@@ -264,6 +271,18 @@
   form.querySelectorAll('input[name=mei]').forEach(r => r.addEventListener('change', atualizarMei));
   atualizarMei();
 
+  // Só quem atende apenas o próprio bairro informa qual é
+  const blocoBairro = document.getElementById('blocoBairro');
+  const campoBairro = document.getElementById('bairros');
+  function atualizarAbrangencia() {
+    const soBairro = unico('abrangencia') === 'Somente o meu bairro';
+    blocoBairro.hidden = !soBairro;
+    campoBairro.required = soBairro;
+    if (!soBairro) campoBairro.value = '';
+  }
+  form.querySelectorAll('input[name=abrangencia]').forEach(r => r.addEventListener('change', atualizarAbrangencia));
+  atualizarAbrangencia();
+
   function montarDados() {
     return {
       tipo: 'triagem',
@@ -271,6 +290,7 @@
       idade: valor('idade'),
       whatsapp: valor('whatsapp'),
       cidade: valor('cidade'),
+      abrangencia: unico('abrangencia'),
       bairros: valor('bairros'),
       outrasCidades: unico('outrasCidades'),
       publico: marcados('publico'),
@@ -323,7 +343,7 @@
       'Idade: ' + d.idade,
       'WhatsApp: ' + d.whatsapp,
       'Cidade: ' + d.cidade,
-      'Bairros: ' + (d.bairros || 'não informado'),
+      'Área de atendimento: ' + (d.abrangencia || 'não informado') + (d.bairros ? ' (bairro: ' + d.bairros + ')' : ''),
       'Atende cidades próximas: ' + (d.outrasCidades || 'não informado'),
       'Público atendido: ' + (d.publico || 'não informado'),
       'Tempo como cuidador: ' + (d.experiencia || 'não informado'),
