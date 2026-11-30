@@ -199,10 +199,18 @@
             </div>
           </div>
           <div class="campo inteiro" id="blocoAbreMei" hidden>
-            <span class="rotulo-campo obrig">Se não tiver MEI, tem disponibilidade para abrir antes de iniciar os atendimentos?</span>
+            <span class="rotulo-campo obrig">Se não tiver MEI: você tem interesse em abrir o MEI para oportunidades recorrentes de prestação de serviços? Essa contratação exige a emissão de nota fiscal de prestação de serviços.</span>
+            <div class="aviso-atencao" style="margin:8px 0 12px;">A abertura do MEI não garante a prestação de serviços. O atendimento só será realizado após entrevista, envio da documentação, análise e formalização do contrato. Isso dá segurança jurídica para as famílias e para a Santo Cuidado.</div>
             <div class="opcoes">
-              <label><input type="radio" name="abreMei" value="Sim, abro caso haja oportunidade de atendimento"> Sim, abro caso haja oportunidade de atendimento</label>
-              <label><input type="radio" name="abreMei" value="Não tenho interesse em abrir MEI"> Não tenho interesse em abrir MEI</label>
+              <label><input type="radio" name="abreMei" value="Sim, abro caso haja oportunidade de atendimento"> Sim, tenho interesse em abrir</label>
+              <label><input type="radio" name="abreMei" value="Não tenho interesse em abrir MEI"> Não tenho interesse</label>
+            </div>
+            <div id="avisoSemMei" class="aviso-atencao" style="margin:8px 0 0;" hidden>Sem interesse em abrir o MEI, as possibilidades de contato para prestação de serviços serão baixas.</div>
+            <div id="blocoAutorizaAvulso" style="margin-top:10px;" hidden>
+              <label class="aceite">
+                <input type="checkbox" name="autorizaAvulso" value="sim">
+                <span>Autorizo ser contatado(a) para plantões avulsos, mesmo sem abrir o MEI (opcional).</span>
+              </label>
             </div>
           </div>
         </div>
@@ -235,7 +243,10 @@
   <div class="privacidade">
     <h2>Aviso de privacidade</h2>
     <p>A Santo Cuidado Home Care usa os dados deste formulário apenas para avaliar o seu perfil e entrar em contato com você.</p>
-    <p>Nesta etapa coletamos nome, idade, WhatsApp, cidade e bairros de atuação, público atendido, experiência, formação, disponibilidade, locomoção e situação do MEI. Não pedimos documentos nesta etapa. Se você for selecionado, a documentação será pedida em uma etapa separada.</p>
+    <p>Nesta etapa coletamos nome, idade, WhatsApp, cidade, área de atendimento (toda a cidade ou bairro), público atendido, experiência, formação, disponibilidade de plantões, locomoção, situação do MEI e, se você marcar, a autorização para plantões avulsos. Não pedimos documentos nesta etapa. Se você for selecionado, a documentação será pedida em uma etapa separada.</p>
+    <p>Quem não tiver interesse em abrir MEI fica registrado como desclassificado, separado do banco de atendimentos. Esses dados só são usados para contato em plantões avulsos, e apenas se você autorizar no campo próprio.</p>
+    <p>Os dados são usados somente pela equipe da Santo Cuidado Home Care e não são apresentados às famílias.</p>
+    <p>Se não houver contratação, os dados são apagados em até 12 meses. Havendo contrato, guardamos os dados pelo período do contrato e pelo prazo legal para cumprir obrigações e defender direitos.</p>
     <p>Para pedir a correção ou a exclusão dos seus dados, fale pelo WhatsApp (45) 99837-8512.</p>
   </div>
 </main>
@@ -283,6 +294,19 @@
   form.querySelectorAll('input[name=abrangencia]').forEach(r => r.addEventListener('change', atualizarAbrangencia));
   atualizarAbrangencia();
 
+  // Sem interesse em abrir MEI: avisa sobre as chances de contato e pede a autorização opcional para plantões avulsos
+  const avisoSemMei = document.getElementById('avisoSemMei');
+  const blocoAutorizaAvulso = document.getElementById('blocoAutorizaAvulso');
+  function atualizarSemMei() {
+    const semInteresse = unico('mei') === 'Não' && unico('abreMei') === 'Não tenho interesse em abrir MEI';
+    avisoSemMei.hidden = !semInteresse;
+    blocoAutorizaAvulso.hidden = !semInteresse;
+    if (!semInteresse) form.autorizaAvulso.checked = false;
+  }
+  form.querySelectorAll('input[name=abreMei]').forEach(r => r.addEventListener('change', atualizarSemMei));
+  form.querySelectorAll('input[name=mei]').forEach(r => r.addEventListener('change', atualizarSemMei));
+  atualizarSemMei();
+
   function montarDados() {
     return {
       tipo: 'triagem',
@@ -299,7 +323,8 @@
       plantoes: marcados('plantoes'),
       transporte: unico('transporte'),
       mei: unico('mei'),
-      abreMei: unico('abreMei'),
+      abreMei: unico('mei') === 'Não' ? unico('abreMei') : '',
+      autorizaAvulso: (unico('mei') === 'Não' && form.autorizaAvulso.checked) ? 'sim' : '',
       aceite: form.aceite.checked ? 'sim' : ''
     };
   }
