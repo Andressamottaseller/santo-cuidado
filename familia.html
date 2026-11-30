@@ -164,7 +164,72 @@
       </fieldset>
 
       <fieldset>
-        <legend><span>3</span>Observações</legend>
+        <legend><span>3</span>Rotina e horários</legend>
+        <div class="grade">
+          <div class="campo inteiro">
+            <span class="rotulo-campo obrig">Em quais dias da semana o cuidado é necessário? (pode marcar mais de um)</span>
+            <div class="opcoes">
+              <label><input type="checkbox" name="dias" value="Seg"> Seg</label>
+              <label><input type="checkbox" name="dias" value="Ter"> Ter</label>
+              <label><input type="checkbox" name="dias" value="Qua"> Qua</label>
+              <label><input type="checkbox" name="dias" value="Qui"> Qui</label>
+              <label><input type="checkbox" name="dias" value="Sex"> Sex</label>
+              <label><input type="checkbox" name="dias" value="Sáb"> Sáb</label>
+              <label><input type="checkbox" name="dias" value="Dom"> Dom</label>
+            </div>
+          </div>
+          <div class="campo">
+            <label class="obrig" for="horaInicio">Horário de início</label>
+            <input type="time" id="horaInicio" name="horaInicio" required>
+          </div>
+          <div class="campo">
+            <label class="obrig" for="horaFim">Horário de término</label>
+            <input type="time" id="horaFim" name="horaFim" required>
+            <span class="ajuda">Plantão de 24 horas: use o mesmo horário nos dois campos.</span>
+          </div>
+          <div class="campo inteiro">
+            <span class="ajuda" style="margin-top:0">Se o horário for diferente de um dia para outro, escreva nas observações, no final do formulário.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>4</span>Autonomia do paciente (opcional)</legend>
+        <div class="grade">
+          <div class="campo inteiro">
+            <span class="ajuda" style="margin-top:0">Estas perguntas ajudam a estimar a rotina e a preparar a visita técnica. Elas só são enviadas se você autorizar, no final desta seção.</span>
+          </div>
+          <div class="campo inteiro">
+            <span class="rotulo-campo">Como o paciente costuma fazer as atividades do dia a dia?</span>
+            <div class="opcoes">
+              <label><input type="radio" name="autonomia" value="Faz sozinho(a)"> Faz sozinho(a)</label>
+              <label><input type="radio" name="autonomia" value="Precisa de ajuda em algumas atividades"> Precisa de ajuda em algumas atividades</label>
+              <label><input type="radio" name="autonomia" value="Precisa de ajuda na maior parte das atividades"> Precisa de ajuda na maior parte das atividades</label>
+              <label><input type="radio" name="autonomia" value="Ainda não sei informar"> Ainda não sei informar</label>
+            </div>
+          </div>
+          <div class="campo inteiro">
+            <span class="rotulo-campo">Em quais atividades ele(a) precisa de ajuda? (pode marcar mais de uma)</span>
+            <div class="opcoes">
+              <label><input type="checkbox" name="atividades" value="Higiene pessoal (banho e troca de roupa)"> Higiene pessoal (banho e troca de roupa)</label>
+              <label><input type="checkbox" name="atividades" value="Alimentação"> Alimentação</label>
+              <label><input type="checkbox" name="atividades" value="Levantar, sentar e andar pela casa"> Levantar, sentar e andar pela casa</label>
+              <label><input type="checkbox" name="atividades" value="Lembretes de horários e medicamentos"> Lembretes de horários e medicamentos</label>
+              <label><input type="checkbox" name="atividades" value="Companhia em consultas e passeios"> Companhia em consultas e passeios</label>
+            </div>
+          </div>
+          <div class="campo inteiro">
+            <label class="aceite">
+              <input type="checkbox" name="consentSaude" value="sim">
+              <span>Autorizo a Santo Cuidado a usar estas respostas sobre a autonomia do paciente, que são dados de saúde, somente para estimar o valor e planejar a visita técnica. Sei que posso pedir a exclusão a qualquer momento.</span>
+            </label>
+            <span class="ajuda">Sem essa autorização, estas respostas não são enviadas e a avaliação é feita na visita técnica.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>5</span>Observações</legend>
         <div class="grade">
           <div class="campo">
             <label for="conheceu">Como conheceu a Santo Cuidado? (opcional)</label>
@@ -185,7 +250,7 @@
       </fieldset>
 
       <fieldset>
-        <legend><span>4</span>Aviso de privacidade</legend>
+        <legend><span>6</span>Aviso de privacidade</legend>
         <label class="aceite">
           <input type="checkbox" name="aceite" value="sim" required>
           <span>Li o aviso de privacidade abaixo e concordo que a Santo Cuidado use estes dados para entrar em contato comigo e agendar uma visita técnica.</span>
@@ -205,13 +270,16 @@
     <div id="sucesso" class="sucesso" hidden>
       <h2>Recebemos seu pedido!</h2>
       <p>Entramos em contato pelo WhatsApp para entender a necessidade e combinar a visita técnica.</p>
+      <p style="margin-top:14px"><a class="botao-secundario" id="abrirWhats" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Enviar também pelo WhatsApp</a></p>
+      <p class="ajuda">O WhatsApp abre com os dados do pedido prontos para enviar para (45) 99837-8512.</p>
     </div>
   </div>
 
   <div class="privacidade">
     <h2>Aviso de privacidade</h2>
     <p>A Santo Cuidado Home Care usa os dados deste formulário apenas para entrar em contato, entender a necessidade e agendar a visita técnica.</p>
-    <p>Nesta etapa coletamos nome, relação com o paciente, WhatsApp, cidade, bairro, endereço para a visita, idade do paciente, tipo de apoio e formato desejado. Não pedimos CPF nem documentos.</p>
+    <p>Nesta etapa coletamos nome, relação com o paciente, WhatsApp, cidade, bairro, endereço para a visita, idade do paciente, tipo de apoio, dias e horários e formato desejado. Não pedimos CPF nem documentos.</p>
+    <p>Somente se você autorizar no campo próprio, também usamos as respostas sobre a autonomia do paciente. São dados de saúde e servem só para estimar o valor e planejar a visita técnica. Você pode pedir a exclusão a qualquer momento.</p>
     <p>Para pedir a correção ou a exclusão dos seus dados, fale pelo WhatsApp (45) 99837-8512.</p>
   </div>
 </main>
@@ -238,6 +306,9 @@
   const unico = nome => form.querySelector('input[name=' + nome + ']:checked')?.value || '';
 
   function montarDados() {
+    // Autonomia é dado de saúde: só segue se a família autorizou no campo próprio
+    const autoriza = form.consentSaude.checked;
+    const hi = valor('horaInicio'), hf = valor('horaFim');
     return {
       tipo: 'pedidoFamilia',
       nome: valor('nome'),
@@ -250,6 +321,11 @@
       apoio: marcados('apoio'),
       plano: unico('plano'),
       inicio: unico('inicio'),
+      dias: marcados('dias'),
+      horario: hi && hf ? hi + ' às ' + hf : '',
+      autonomia: autoriza ? unico('autonomia') : 'não autorizado (avaliar na visita)',
+      atividades: autoriza ? marcados('atividades') : '',
+      consentSaude: autoriza ? 'sim' : 'não',
       conheceu: valor('conheceu'),
       observacoes: valor('observacoes'),
       aceite: form.aceite.checked ? 'sim' : ''
@@ -263,6 +339,7 @@
     if (form.site.value) return; // campo armadilha preenchido: ignora o envio
     if (!form.checkValidity()) { form.reportValidity(); return; }
     if (!marcados('apoio')) return mostrarErro('Escolha pelo menos um tipo de apoio, ou marque "Ainda não sei, quero orientação".');
+    if (!marcados('dias')) return mostrarErro('Escolha pelo menos um dia da semana em que o cuidado é necessário.');
 
     botao.disabled = true;
     botao.textContent = 'Enviando...';
@@ -275,6 +352,7 @@
         body: JSON.stringify(montarDados())
       });
       form.hidden = true;
+      document.getElementById('abrirWhats').href = 'https://wa.me/5545998378512?text=' + encodeURIComponent(textoPedido(montarDados()));
       document.getElementById('sucesso').hidden = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) {
@@ -284,9 +362,9 @@
     }
   });
 
-  document.getElementById('copiar').addEventListener('click', async () => {
-    const d = montarDados();
-    const linhas = [
+  // Texto do pedido: usado no botão de copiar e no link para abrir o WhatsApp com os dados prontos
+  function textoPedido(d) {
+    return [
       'PEDIDO DE ORÇAMENTO - SANTO CUIDADO HOME CARE',
       '',
       'Nome do contato: ' + d.nome,
@@ -299,10 +377,17 @@
       'Tipo de apoio: ' + (d.apoio || 'não informado'),
       'Formato desejado: ' + (d.plano || 'não informado'),
       'Início desejado: ' + (d.inicio || 'não informado'),
+      'Dias da semana: ' + (d.dias || 'não informado'),
+      'Horário: ' + (d.horario || 'não informado'),
+      'Autonomia no dia a dia: ' + (d.autonomia || 'não informado'),
+      'Atividades com apoio: ' + (d.atividades || 'não informado'),
       'Como conheceu: ' + (d.conheceu || 'não informado'),
       'Observações: ' + (d.observacoes || 'nenhuma')
-    ];
-    const texto = linhas.join('\n');
+    ].join('\n');
+  }
+
+  document.getElementById('copiar').addEventListener('click', async () => {
+    const texto = textoPedido(montarDados());
     const aviso = document.getElementById('copiado');
     let ok = false;
     try {
