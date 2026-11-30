@@ -64,6 +64,7 @@
   </div>
 </header>
 
+
 <section class="faixa">
   <div class="container">
     <span class="rotulo">Para famílias</span>
@@ -145,14 +146,6 @@
             </div>
           </div>
           <div class="campo inteiro">
-            <span class="rotulo-campo obrig">Qual formato faz mais sentido para você?</span>
-            <div class="opcoes">
-              <label><input type="radio" name="plano" value="Mensal (contínuo)" required> Mensal (contínuo)</label>
-              <label><input type="radio" name="plano" value="Plantões avulsos ou fins de semana" required> Plantões avulsos ou fins de semana</label>
-              <label><input type="radio" name="plano" value="Ainda não sei" required> Ainda não sei</label>
-            </div>
-          </div>
-          <div class="campo inteiro">
             <span class="rotulo-campo obrig">Quando precisa começar?</span>
             <div class="opcoes">
               <label><input type="radio" name="inicio" value="Com urgência (em até 2 dias)" required> Com urgência (em até 2 dias)</label>
@@ -164,31 +157,25 @@
       </fieldset>
 
       <fieldset>
-        <legend><span>3</span>Rotina e horários</legend>
+        <legend><span>3</span>Rotina de cuidado</legend>
         <div class="grade">
           <div class="campo inteiro">
-            <span class="rotulo-campo obrig">Em quais dias da semana o cuidado é necessário? (pode marcar mais de um)</span>
+            <span class="rotulo-campo obrig">Qual rotina se aproxima mais do que você precisa?</span>
+            <span class="ajuda" style="margin-top:0">Os dias e horários abaixo são padrões. Escolha o que mais se parece com a sua necessidade. Se nenhum servir, escolha a última opção e descreva nas observações.</span>
             <div class="opcoes">
-              <label><input type="checkbox" name="dias" value="Seg"> Seg</label>
-              <label><input type="checkbox" name="dias" value="Ter"> Ter</label>
-              <label><input type="checkbox" name="dias" value="Qua"> Qua</label>
-              <label><input type="checkbox" name="dias" value="Qui"> Qui</label>
-              <label><input type="checkbox" name="dias" value="Sex"> Sex</label>
-              <label><input type="checkbox" name="dias" value="Sáb"> Sáb</label>
-              <label><input type="checkbox" name="dias" value="Dom"> Dom</label>
+              <label><input type="radio" name="rotina" value="Seg a sex, 12 h diurnas" data-formato="Mensal (contínuo)" data-dias="Seg, Ter, Qua, Qui, Sex" data-horario="07:00 às 19:00" required> Seg a sex, 12 h diurnas (07:00 às 19:00)</label>
+              <label><input type="radio" name="rotina" value="Seg a sex, 12 h noturnas" data-formato="Mensal (contínuo)" data-dias="Seg, Ter, Qua, Qui, Sex" data-horario="19:00 às 07:00" required> Seg a sex, 12 h noturnas (19:00 às 07:00)</label>
+              <label><input type="radio" name="rotina" value="Seg a sáb, 12 h diurnas" data-formato="Mensal (contínuo)" data-dias="Seg, Ter, Qua, Qui, Sex, Sáb" data-horario="07:00 às 19:00" required> Seg a sáb, 12 h diurnas (07:00 às 19:00)</label>
+              <label><input type="radio" name="rotina" value="Todos os dias, 12 h diurnas" data-formato="Mensal (contínuo)" data-dias="Seg, Ter, Qua, Qui, Sex, Sáb, Dom" data-horario="07:00 às 19:00" required> Todos os dias, 12 h diurnas (07:00 às 19:00)</label>
+              <label><input type="radio" name="rotina" value="Todos os dias, 12 h noturnas" data-formato="Mensal (contínuo)" data-dias="Seg, Ter, Qua, Qui, Sex, Sáb, Dom" data-horario="19:00 às 07:00" required> Todos os dias, 12 h noturnas (19:00 às 07:00)</label>
+              <label><input type="radio" name="rotina" value="Horário comercial, seg a sex" data-formato="Mensal (contínuo)" data-dias="Seg, Ter, Qua, Qui, Sex" data-horario="08:00 às 17:00" required> Horário comercial, seg a sex (08:00 às 17:00)</label>
+              <label><input type="radio" name="rotina" value="Seg a sáb, 24 h" data-formato="Mensal (contínuo)" data-dias="Seg, Ter, Qua, Qui, Sex, Sáb" data-horario="07:00 às 07:00" required> Seg a sáb, 24 h (cada plantão das 07:00 às 07:00 do dia seguinte)</label>
+              <label><input type="radio" name="rotina" value="Todos os dias, 24 h" data-formato="Mensal (contínuo)" data-dias="Seg, Ter, Qua, Qui, Sex, Sáb, Dom" data-horario="07:00 às 07:00" required> Todos os dias, 24 h (cada plantão das 07:00 às 07:00 do dia seguinte)</label>
+              <label><input type="radio" name="rotina" value="Sábado e domingo, 12 h diurnas" data-formato="Plantões avulsos ou fins de semana" data-dias="Sáb, Dom" data-horario="08:00 às 20:00" required> Sábado e domingo, 12 h diurnas (08:00 às 20:00)</label>
+              <label><input type="radio" name="rotina" value="Sábado e domingo, 12 h noturnas" data-formato="Plantões avulsos ou fins de semana" data-dias="Sáb, Dom" data-horario="19:00 às 07:00" required> Sábado e domingo, 12 h noturnas (19:00 às 07:00)</label>
+              <label><input type="radio" name="rotina" value="Sábado e domingo, 48 h" data-formato="Plantões avulsos ou fins de semana" data-dias="Sáb, Dom" data-horario="07:00 às 07:00" required> Sábado e domingo, 48 h (07:00 de sábado às 07:00 de segunda)</label>
+              <label><input type="radio" name="rotina" value="Outra rotina" data-formato="Ainda não sei" data-dias="a combinar" data-horario="a combinar" required> Outra rotina (descrevo nas observações e a equipe confirma)</label>
             </div>
-          </div>
-          <div class="campo">
-            <label class="obrig" for="horaInicio">Horário de início</label>
-            <input type="time" id="horaInicio" name="horaInicio" required>
-          </div>
-          <div class="campo">
-            <label class="obrig" for="horaFim">Horário de término</label>
-            <input type="time" id="horaFim" name="horaFim" required>
-            <span class="ajuda">Plantão de 24 horas: use o mesmo horário nos dois campos.</span>
-          </div>
-          <div class="campo inteiro">
-            <span class="ajuda" style="margin-top:0">Se o horário for diferente de um dia para outro, escreva nas observações, no final do formulário.</span>
           </div>
         </div>
       </fieldset>
@@ -308,7 +295,8 @@
   function montarDados() {
     // Autonomia é dado de saúde: só segue se a família autorizou no campo próprio
     const autoriza = form.consentSaude.checked;
-    const hi = valor('horaInicio'), hf = valor('horaFim');
+    // A rotina escolhida define formato, dias e horário (valores padrão, então a estimativa é exata)
+    const rotina = form.querySelector('input[name=rotina]:checked');
     return {
       tipo: 'pedidoFamilia',
       nome: valor('nome'),
@@ -319,10 +307,10 @@
       endereco: valor('endereco'),
       idadePaciente: valor('idadePaciente'),
       apoio: marcados('apoio'),
-      plano: unico('plano'),
+      plano: rotina ? rotina.dataset.formato : '',
       inicio: unico('inicio'),
-      dias: marcados('dias'),
-      horario: hi && hf ? hi + ' às ' + hf : '',
+      dias: rotina ? rotina.dataset.dias : '',
+      horario: rotina ? rotina.dataset.horario : '',
       autonomia: autoriza ? unico('autonomia') : 'não autorizado (avaliar na visita)',
       atividades: autoriza ? marcados('atividades') : '',
       consentSaude: autoriza ? 'sim' : 'não',
@@ -339,7 +327,7 @@
     if (form.site.value) return; // campo armadilha preenchido: ignora o envio
     if (!form.checkValidity()) { form.reportValidity(); return; }
     if (!marcados('apoio')) return mostrarErro('Escolha pelo menos um tipo de apoio, ou marque "Ainda não sei, quero orientação".');
-    if (!marcados('dias')) return mostrarErro('Escolha pelo menos um dia da semana em que o cuidado é necessário.');
+    if (!unico('rotina')) return mostrarErro('Escolha a rotina de cuidado que mais se parece com a sua necessidade.');
 
     botao.disabled = true;
     botao.textContent = 'Enviando...';
